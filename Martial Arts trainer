@@ -1,0 +1,135 @@
+import random
+import time
+
+# ==============================
+#   BASE DE DATOS (DICCIONARIOS)
+# ==============================
+
+ARTES_MARCIALES = {
+    "Karate": {
+        "tecnicas": {
+            "Golpes": ["Oi-zuki", "Gyaku-zuki", "Kizami-zuki"],
+            "Patadas": ["Mae-geri", "Yoko-geri", "Mawashi-geri"],
+            "Bloqueos": ["Age-uke", "Gedan-barai", "Soto-uke"]
+        },
+        "katas": ["Heian Shodan", "Heian Nidan", "Tekki Shodan"]
+    },
+
+    "Taekwondo": {
+        "tecnicas": {
+            "Patadas": ["Dollyo-chagi", "Ap-chagi", "Yop-chagi"],
+            "Golpes": ["Jireugi", "Sonkal Taerigi"],
+            "Bloqueos": ["Arae Makki", "Bakat Makki"]
+        },
+        "poomsae": ["Taegeuk 1", "Taegeuk 2", "Taegeuk 3"]
+    },
+
+    "Kickboxing": {
+        "tecnicas": {
+            "Golpes": ["Jab", "Cross", "Hook", "Uppercut"],
+            "Patadas": ["Roundhouse", "Front kick", "Low kick"]
+        },
+        "combinaciones": ["Jab–Cross–Hook", "Low kick + Cross"]
+    }
+}
+
+EJERCICIOS = {
+    "Fuerza": ["Flexiones", "Sentadillas", "Planchas", "Peso muerto"],
+    "Cardio": ["Burpees", "Jumping Jacks", "Sprints", "Cuerda"],
+    "Movilidad": ["Estiramientos dinámicos", "Rotaciones de cadera", "Mobilidad de tobillo"]
+}
+
+
+# ==============================
+#   FUNCIONES DEL PROGRAMA
+# ==============================
+
+def mostrar_artes_marciales():
+    print("\n=== Artes disponibles ===")
+    for idx, arte in enumerate(ARTES_MARCIALES.keys(), start=1):
+        print(f"{idx}. {arte}")
+
+
+def mostrar_tecnicas(arte):
+    print(f"\n=== Técnicas de {arte} ===")
+    tecnicas = ARTES_MARCIALES[arte]["tecnicas"]
+    for categoria, lista in tecnicas.items():
+        print(f"\n{categoria}:")
+        for t in lista:
+            print(f" - {t}")
+
+
+def practicar_aleatorio():
+    arte = random.choice(list(ARTES_MARCIALES.keys()))
+    categoria = random.choice(list(ARTES_MARCIALES[arte]["tecnicas"].keys()))
+    tecnica = random.choice(ARTES_MARCIALES[arte]["tecnicas"][categoria])
+
+    ejercicio_categoria = random.choice(list(EJERCICIOS.keys()))
+    ejercicio = random.choice(EJERCICIOS[ejercicio_categoria])
+
+    print("\n=== Sesión aleatoria de práctica ===")
+    print(f"Arte marcial: {arte}")
+    print(f"Técnica ({categoria}): {tecnica}")
+    print(f"Ejercicio complementario ({ejercicio_categoria}): {ejercicio}")
+    print("\n¡Prepárate! Comenzando en...")
+    for t in range(3, 0, -1):
+        print(t)
+        time.sleep(1)
+    print("¡GO!\n")
+
+
+def rutina_completa():
+    print("\n=== Rutina completa del día ===")
+    for categoria, lista in EJERCICIOS.items():
+        ejercicio = random.choice(lista)
+        print(f"{categoria}: {ejercicio}")
+
+    print("\nComienza tu rutina. ¡Tú puedes!\n")
+
+
+# ==============================
+#            MENÚ
+# ==============================
+
+def menu():
+    while True:
+        print("\n--- MENÚ PRINCIPAL ---")
+        print("1. Ver artes marciales")
+        print("2. Ver técnicas de un arte")
+        print("3. Sesión aleatoria de práctica")
+        print("4. Rutina completa del día")
+        print("5. Salir")
+
+        opcion = input("Elige una opción: ")
+
+        if opcion == "1":
+            mostrar_artes_marciales()
+
+        elif opcion == "2":
+            mostrar_artes_marciales()
+            arte = input("Escribe el nombre del arte marcial: ")
+            if arte in ARTES_MARCIALES:
+                mostrar_tecnicas(arte)
+            else:
+                print("Arte no encontrado.")
+
+        elif opcion == "3":
+            practicar_aleatorio()
+
+        elif opcion == "4":
+            rutina_completa()
+
+        elif opcion == "5":
+            print("¡Hasta la próxima! 🥋🔥")
+            break
+
+        else:
+            print("Opción no válida. Intenta de nuevo.")
+
+
+# ==============================
+#        EJECUCIÓN
+# ==============================
+
+if __name__ == "__main__":
+    menu()
